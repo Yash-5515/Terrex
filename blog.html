@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-T5Z6JR8W');</script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XELLTEC Insights & Blog — Utility Solar, BESS Storage & Clean Energy Intelligence</title>
+  
+  <!-- SEO & Open Graph Meta Tags -->
+  <meta name="description" content="Read institutional market perspectives, engineering analyses, and technical briefings on utility-scale solar, battery storage (BESS), and EPC project delivery from XELLTEC.">
+  <meta name="keywords" content="XELLTEC blog, utility solar blog, battery energy storage, BESS, solar EPC, clean energy investments, renewable energy insights, grid interconnection">
+  <meta property="og:title" content="XELLTEC Insights & Blog — Clean Energy Intelligence">
+  <meta property="og:description" content="Executive perspectives on utility-scale solar, co-located battery storage, and institutional energy infrastructure.">
+  <meta property="og:type" content="blog">
+  <meta name="theme-color" content="#070B10">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/xelltec-mark.png">
+  <link rel="apple-touch-icon" href="assets/xelltec-mark.png">
+
+  <!-- Tailwind CSS CDN with custom config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070B10',
+            slateDark: '#0D141F',
+            slateSurface: '#131E2D',
+            solarGold: {
+              DEFAULT: '#F59E0B',
+              light: '#FDE68A',
+              hover: '#D97706'
+            },
+            cleanEmerald: {
+              DEFAULT: '#10B981',
+              light: '#6EE7B7'
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Design Tokens and Component Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Editorial typography enhancements */
+    .prose-editorial p {
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+      color: #CBD5E1;
+      font-size: 1.05rem;
+    }
+    .prose-editorial h2 {
+      margin-top: 2.75rem;
+      margin-bottom: 1.25rem;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+    .prose-editorial h3 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+    .prose-editorial ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.25rem;
+      list-style-type: disc;
+      color: #CBD5E1;
+    }
+    .prose-editorial li {
+      margin-bottom: 0.6rem;
+      line-height: 1.7;
+    }
+    .prose-editorial blockquote {
+      border-left: 3px solid #F59E0B;
+      padding-left: 1.25rem;
+      margin: 1.75rem 0;
+      font-style: italic;
+      color: #FDE68A;
+      background: rgba(245, 158, 11, 0.05);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+    }
+    .reading-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #F59E0B, #10B981);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress" class="reading-progress-bar"></div>
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5Z6JR8W"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- =========================================================================
+       NAVIGATION BAR (Sticky Glassmorphic Header)
+       ========================================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        
+        <!-- Brand Logo -->
+        <a href="index.html#hero" class="flex items-center gap-3 group focus-visible:outline-amber-400 py-0.5" aria-label="XELLTEC Home">
+          <img 
+            src="assets/xelltec-logo.png" 
+            alt="XELLTEC - Renewables Reinvented" 
+            class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.03] duration-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)]"
+          />
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="index.html#solutions" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Solutions</a>
+          <a href="index.html#projects" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Projects</a>
+          <a href="index.html#why-xelltec" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Why XELLTEC</a>
+          <a href="index.html#sustainability" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Sustainability</a>
+          <a href="index.html#partnerships" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Partnerships</a>
+          <a href="index.html#insights" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Insights</a>
+          <a href="blog.html" class="nav-link text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5" aria-current="page">
+            <span>Blog</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          </a>
+          <a href="index.html#about" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">About</a>
+        </nav>
+
+        <!-- Desktop Action CTAs -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="index.html#contact" class="btn-secondary text-xs sm:text-sm py-2 px-4 h-10">
+            <span>Partner With XELLTEC</span>
+          </a>
+          <a href="index.html#contact" class="btn-primary text-xs sm:text-sm py-2 px-5 h-10">
+            <span>Start a Project</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 focus:outline-none focus:ring-2 focus:ring-amber-400" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Overlay Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex-col justify-between p-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <a href="index.html#hero" class="mobile-nav-link flex items-center">
+          <img src="assets/xelltec-logo.png" alt="XELLTEC - Renewables Reinvented" class="h-9 w-auto object-contain" />
+        </a>
+        <button id="mobile-menu-close" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-400" aria-label="Close Navigation Menu">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="flex flex-col gap-4 py-8 text-lg font-heading font-medium">
+        <a href="index.html#solutions" class="mobile-nav-link text-slate-200 hover:text-amber-400 py-2">Solutions</a>
+        <a href="index.html#projects" class="mobile-nav-link text-slate-200 hover:text-amber-400 py-2">Projects</a>
+        <a href="index.html#why-xelltec" class="mobile-nav-link text-slate-200 hover:text-amber-400 py-2">Why XELLTEC</a>
+        <a href="index.html#sustainability" class="mobile-nav-link text-slate-200 hover:text-amber-400 py-2">Sustainability</a>
+        <a href="index.html#partnerships" class="mobile-nav-link text-slate-200 hover:text-amber-400 py-2">Partnerships</a>
+        <a href="index.html#insights" class="mobile-nav-link text-slate-200 hover:text-amber-400 py-2">Insights</a>
+        <a href="blog.html" class="mobile-nav-link text-amber-400 font-bold py-2 flex items-center justify-between">
+          <span>Blog & Intelligence</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-amber-400/20 text-amber-400 font-mono">Active</span>
+        </a>
+        <a href="index.html#about" class="mobile-nav-link text-slate-200 hover:text-amber-400 py-2">About XELLTEC</a>
+      </div>
+      <div class="flex flex-col gap-3 pt-6 border-t border-slate-800">
+        <a href="index.html#contact" class="btn-primary w-full text-center py-3">Start a Project</a>
+        <a href="index.html#contact" class="btn-secondary w-full text-center py-3">Partner With XELLTEC</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 pb-20">
+    
+    <!-- =========================================================================
+         BLOG HERO & BREADCRUMBS
+         ========================================================================= -->
+    <section class="relative py-12 md:py-16 overflow-hidden">
+      <!-- Glow ambient backdrop -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-amber-500/10 blur-[140px] pointer-events-none rounded-full"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Breadcrumbs -->
+        <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-6" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-amber-400 transition-colors">Home</a>
+          <span>/</span>
+          <a href="index.html#insights" class="hover:text-amber-400 transition-colors">Insights</a>
+          <span>/</span>
+          <span class="text-amber-400 font-semibold">Blog & Technical Briefs</span>
+        </nav>
+
+        <div class="max-w-3xl">
+          <div class="badge-solar mb-4">
+            <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>ENERGY INTELLIGENCE ARCHIVE</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.15] mb-5 font-heading">
+            Perspectives on Utility Solar, Grid Storage & Energy Infrastructure
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+            In-depth engineering analyses, financial bankability models, and market intelligence from XELLTEC’s clean-energy deal desk and systems engineering team.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-2.5 mt-8 pt-8 border-t border-slate-800/80">
+          <span class="text-xs font-mono text-slate-400 mr-2 uppercase tracking-wider">Topics:</span>
+          <button class="category-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-slate-950 font-semibold shadow-sm transition-all" data-category="all">
+            All Articles (4)
+          </button>
+          <button class="category-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-category="bess">
+            BESS Storage & Hybrid Solar
+          </button>
+          <button class="category-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-category="grid">
+            Interconnection & Grid RTO
+          </button>
+          <button class="category-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-category="epc">
+            Turnkey EPC Execution
+          </button>
+          <button class="category-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-category="capital">
+            Capital Markets & Offtake
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         FEATURED BLOG POST (Full Institutional Editorial)
+         ========================================================================= -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Main Article Container (8 cols) -->
+        <article class="lg:col-span-8 glass-card p-6 sm:p-10 rounded-2xl relative overflow-hidden" id="featured-article">
+          <!-- Subtle Accent Stripe -->
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-emerald-400 to-amber-500"></div>
+
+          <!-- Article Header -->
+          <header class="mb-8 pb-8 border-b border-slate-800">
+            <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-amber-400/10 text-amber-400 font-mono font-semibold border border-amber-400/20">
+                TECHNICAL ADVISORY • 2026 OUTLOOK
+              </span>
+              <span class="text-slate-400 font-mono">•</span>
+              <span class="text-slate-400 font-mono">Published November 24, 2026</span>
+              <span class="text-slate-400 font-mono">•</span>
+              <span class="text-emerald-400 font-mono flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                6 min read
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight font-heading mb-4">
+              The 2026 Shift in Utility-Scale Solar: How Co-Located Battery Storage (BESS) is Redefining Project Bankability and Interconnection Queues
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-normal">
+              An executive analysis of transmission curtailment risks, DC-coupled vs. AC-coupled storage economics, and why institutional capital is prioritizing hybrid solar-plus-storage assets for 2026–2030 deployments.
+            </p>
+
+            <!-- Author & Sharing Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-6 pt-6 border-t border-slate-800/60">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-400 to-emerald-600 flex items-center justify-center text-slate-950 font-bold text-sm shadow-md">
+                  MV
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-white">Marcus Vance</div>
+                  <div class="text-xs text-slate-400 font-mono">VP, Grid Infrastructure & EPC Systems • XELLTEC</div>
+                </div>
+              </div>
+
+              <!-- Share Buttons -->
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-slate-400 mr-1">Share:</span>
+                <button type="button" class="share-btn p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-amber-400/40 transition-colors" data-platform="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+                  <svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.22a1.62 1.62 0 0 0-1.62 1.62c0 .9.72 1.62 1.62 1.62.9 0 1.62-.72 1.62-1.62 0-.9-.72-1.62-1.62-1.62Z"/></svg>
+                </button>
+                <button type="button" class="share-btn p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-amber-400/40 transition-colors" data-platform="twitter" title="Share on X / Twitter" aria-label="Share on X / Twitter">
+                  <svg class="w-4 h-4 fill-currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </button>
+                <button type="button" id="copy-link-btn" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-amber-400/40 transition-colors flex items-center gap-1.5 text-xs font-mono" title="Copy Link to Clipboard" aria-label="Copy Link">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <span id="copy-feedback" class="hidden sm:inline">Copy Link</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Executive Summary Callout Box -->
+          <div class="mb-10 p-5 sm:p-6 rounded-xl bg-gradient-to-br from-amber-500/10 via-slate-900 to-emerald-500/10 border border-amber-500/30">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-bold mt-0.5">
+                !
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider font-mono mb-1">Executive Takeaway for Infrastructure Investors</h4>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Standalone utility-scale solar projects in major RTO markets (ERCOT, PJM, CAISO, MISO) are confronting historic queue delays (averaging 5+ years) and negative nodal pricing curtailment exceeding 18%. Integrating co-located Battery Energy Storage Systems (BESS) at the point of common coupling (PCC) recovers up to 94% of clipped generation, accelerates queue eligibility under FERC Order 2023, and delivers a 240–380 bps levered IRR premium over standalone solar assets.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article Body Prose -->
+          <div class="prose-editorial">
+            
+            <h2 id="section-1">1. The Interconnection Gridlock: Why Standalone Solar Is Stalling</h2>
+            <p>
+              Across North American and global transmission systems, over 2,600 gigawatts (GW) of generation and storage capacity currently sit waiting in interconnection queues. Over 70% of this backlog consists of renewable power. For institutional sponsors and utility developers, the era of securing a land lease, procuring high-efficiency bifacial panels, and expecting an unencumbered interconnection agreement within 24 months is definitively over.
+            </p>
+            <p>
+              In regions with aggressive renewable buildouts, mid-day solar supply regularly saturates local transmission capacity, leading to severe localized curtailment and zero or negative Locational Marginal Pricing (LMP). In ERCOT and CAISO, peak solar curtailment regularly forces developers to forfeit 14% to 22% of theoretical generation. When modeled across a 25-year project lifecycle, unmitigated curtailment impairs debt service coverage ratios (DSCR) and threatens non-recourse project finance bankability.
+            </p>
+
+            <blockquote>
+              “A gigawatt on paper has zero value if electrons cannot reach the substation during revenue-generating hours. Co-located storage transforms intermittent capacity into dispatchable, firm power that grid operators actively incentivize.”
+            </blockquote>
+
+            <!-- Key Metrics Visual Grid -->
+            <div class="my-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">42%</div>
+                <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Curtailment Loss Elimination</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono">3.4x</div>
+                <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">Faster Queue Approval Rate</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">+$48M</div>
+                <div class="text-xs text-slate-400 mt-1 uppercase tracking-wide">25-Yr Net Present Value Delta</div>
+              </div>
+            </div>
+
+            <h2 id="section-2">2. Architectural Tradeoffs: DC-Coupled vs. AC-Coupled Storage</h2>
+            <p>
+              When engineering a utility-scale hybrid facility (typically 100 MW to 300 MW PV paired with a 50 MW / 200 MWh 4-hour BESS), selecting between DC-coupled and AC-coupled configurations dictates lifetime capital expenditure, round-trip efficiency (RTE), and operational flexibility.
+            </p>
+            
+            <!-- Technical Comparison Table -->
+            <div class="my-6 overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-900/90 border-b border-slate-800 text-slate-300 font-mono uppercase">
+                    <th class="p-3.5">Engineering Parameter</th>
+                    <th class="p-3.5 text-amber-400">DC-Coupled Architecture</th>
+                    <th class="p-3.5 text-emerald-400">AC-Coupled Architecture</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                  <tr class="hover:bg-slate-900/50">
+                    <td class="p-3.5 font-medium text-white">Clipping Energy Recapture</td>
+                    <td class="p-3.5 text-amber-300 font-semibold">Direct capture prior to inverter (94%+ efficiency)</td>
+                    <td class="p-3.5 text-slate-400">Subject to inverter bottleneck; clipped power lost</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/50">
+                    <td class="p-3.5 font-medium text-white">Interconnection Sizing</td>
+                    <td class="p-3.5 text-amber-300 font-semibold">Shares single POI inverter (Single Interconnection filing)</td>
+                    <td class="p-3.5 text-slate-400">Requires separate bi-directional inverter blocks</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/50">
+                    <td class="p-3.5 font-medium text-white">Round-Trip Efficiency (RTE)</td>
+                    <td class="p-3.5 text-slate-300">84% - 87% (Eliminates AC/DC/AC conversion cycle)</td>
+                    <td class="p-3.5 text-slate-300">81% - 84% (Dual inversion losses)</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/50">
+                    <td class="p-3.5 font-medium text-white">Dispatch Flexibility</td>
+                    <td class="p-3.5 text-slate-400">Coupled to solar generation profile</td>
+                    <td class="p-3.5 text-emerald-300 font-semibold">Complete independence (Can charge from grid 24/7)</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/50">
+                    <td class="p-3.5 font-medium text-white">EPC CAPEX Baseline</td>
+                    <td class="p-3.5 text-amber-300 font-semibold">6% to 9% lower initial balance of system (BOS)</td>
+                    <td class="p-3.5 text-slate-400">Higher initial equipment count; simpler augmentation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              At XELLTEC, our systems engineering team evaluates the primary off-take agreement before finalizing the coupling methodology. If the project's Power Purchase Agreement (PPA) is structured around energy arbitrage and evening peak demand shifting (capturing the 5:00 PM – 9:00 PM pricing spikes), DC-coupling offers the highest Net Present Value by capturing otherwise clipped energy during high solar irradiance hours. Conversely, projects seeking capacity payments, spinning reserve revenue, and ancillary grid services benefit from the operational independence of AC-coupling.
+            </p>
+
+            <h2 id="section-3">3. Revenue Stacking & Offtake Structuring in 2026</h2>
+            <p>
+              The financial calculus of utility solar has evolved from single-variable PPA contracts to sophisticated multi-stream revenue stacking. Institutional lenders now underwrite solar-plus-storage assets on four distinct cash flow pillars:
+            </p>
+            <ul>
+              <li><strong>Energy Arbitrage:</strong> Absorbing low or negative cost mid-day PV generation and discharging during super-peak demand periods when wholesale nodal rates multiply by 3x to 8x.</li>
+              <li><strong>Capacity Resource Adequacy:</strong> Securing long-term bilateral capacity contracts with regional load-serving entities seeking dependable non-emitting capacity during winter and summer peaks.</li>
+              <li><strong>Frequency Regulation & Fast Frequency Response (FFR):</strong> Utilizing the sub-second response times of Lithium Iron Phosphate (LFP) chemistry to capture ancillary grid service premiums.</li>
+              <li><strong>FERC Order 2023 Surplus Interconnection:</strong> Leveraging existing or approved interconnection capacity without triggering a multi-year re-study or restating cluster study penalties.</li>
+            </ul>
+
+            <h2 id="section-4">4. XELLTEC’s Turnkey EPC Delivery Framework</h2>
+            <p>
+              Building a utility-scale hybrid facility demands specialized EPC capabilities that bridge civil site construction, high-voltage substation engineering, and complex battery energy management software (EMS) integration.
+            </p>
+            <p>
+              XELLTEC’s integrated delivery framework addresses the three most critical failure points in hybrid development:
+            </p>
+            <ul>
+              <li><strong>Pre-Commissioned Modular Power Blocks:</strong> Factory-tested skid-mounted central inverters, liquid-cooled battery enclosures, and NFPA 855 fire suppression modules that reduce on-site commissioning time by up to 35%.</li>
+              <li><strong>Proprietary EMS & SCADA Architecture:</strong> Automated state-of-charge (SoC) management algorithms synchronized with day-ahead and real-time nodal pricing feeds to maximize degradation-adjusted return on investment.</li>
+              <li><strong>Substation & POI Fast-Tracking:</strong> Turnkey delivery of collector substations, high-voltage switchyards, and dynamic reactive power compensation systems with dedicated utility liaison teams.</li>
+            </ul>
+
+            <!-- Download Whitepaper / Deal Desk CTA Card -->
+            <div class="my-10 p-6 sm:p-8 rounded-xl bg-slate-900 border border-slate-800 text-center relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-r from-amber-500/5 via-transparent to-emerald-500/5 pointer-events-none"></div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 font-heading">
+                Planning a 50+ MW Solar or Hybrid Pipeline?
+              </h3>
+              <p class="text-sm text-slate-300 max-w-xl mx-auto mb-6">
+                Consult with XELLTEC’s technical advisory team for an interconnection study pre-assessment, BESS sizing optimization, and bankable EPC capital expenditure modeling.
+              </p>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="index.html#contact" class="btn-primary py-2.5 px-6 text-sm w-full sm:w-auto">
+                  <span>Schedule EPC Advisory Call</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a href="index.html#solutions" class="btn-secondary py-2.5 px-6 text-sm w-full sm:w-auto">
+                  <span>Explore BESS Solutions</span>
+                </a>
+              </div>
+            </div>
+
+            <h2 id="section-5">5. Strategic Takeaways for the 2026–2030 Deployment Cycle</h2>
+            <p>
+              As the clean energy transition accelerates, the winners of this cycle will not be determined by module procurement alone, but by interconnection certainty and dispatchable power agility. Co-located BESS is no longer an optional future add-on; it is the fundamental hedge that guarantees capital protection and maximum IRR in congested power grids.
+            </p>
+            <p>
+              XELLTEC continues to partner with institutional fund managers, municipal utilities, and clean infrastructure sponsors to finance, engineer, and build utility-scale solar and storage projects that deliver reliable power and bankable cash flows for decades to come.
+            </p>
+          </div>
+
+          <!-- Author Bio Box -->
+          <footer class="mt-12 pt-8 border-t border-slate-800">
+            <div class="flex flex-col sm:flex-row items-start gap-4 p-5 rounded-xl bg-slate-900/60 border border-slate-800/80">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-emerald-500 flex items-center justify-center text-slate-950 font-extrabold text-lg shrink-0 shadow-lg">
+                MV
+              </div>
+              <div>
+                <h4 class="text-base font-bold text-white mb-1">About the Author: Marcus Vance</h4>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                  Marcus Vance leads Grid Infrastructure & EPC Engineering at XELLTEC. With over 16 years of experience across North American transmission planning, high-voltage substation delivery, and utility-scale solar EPC, he has overseen the interconnection and commissioning of more than 2.8 GW of renewable generation and 850 MWh of battery storage assets.
+                </p>
+                <div class="text-xs font-mono text-slate-400 flex items-center gap-3">
+                  <span>Technical Advisory Desk</span>
+                  <span>•</span>
+                  <a href="index.html#contact" class="text-amber-400 hover:underline">Contact Author via Deal Desk</a>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Sidebar / Sticky TOC & Related Insights (4 cols) -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          
+          <!-- Table of Contents Card -->
+          <div class="glass-card p-6 rounded-xl border border-slate-800">
+            <h3 class="text-xs font-bold uppercase text-white font-mono tracking-wider mb-4 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Article Sections</span>
+            </h3>
+            <nav class="space-y-2 text-xs">
+              <a href="#section-1" class="toc-link block py-1.5 text-slate-400 hover:text-amber-400 transition-colors border-l-2 border-transparent pl-3">
+                1. Interconnection Gridlock & Curtailment
+              </a>
+              <a href="#section-2" class="toc-link block py-1.5 text-slate-400 hover:text-amber-400 transition-colors border-l-2 border-transparent pl-3">
+                2. DC-Coupled vs. AC-Coupled Storage
+              </a>
+              <a href="#section-3" class="toc-link block py-1.5 text-slate-400 hover:text-amber-400 transition-colors border-l-2 border-transparent pl-3">
+                3. Revenue Stacking & Offtake Structuring
+              </a>
+              <a href="#section-4" class="toc-link block py-1.5 text-slate-400 hover:text-amber-400 transition-colors border-l-2 border-transparent pl-3">
+                4. XELLTEC's Turnkey EPC Delivery Framework
+              </a>
+              <a href="#section-5" class="toc-link block py-1.5 text-slate-400 hover:text-amber-400 transition-colors border-l-2 border-transparent pl-3">
+                5. Strategic Takeaways (2026–2030)
+              </a>
+            </nav>
+          </div>
+
+          <!-- Executive Intelligence Newsletter Signup -->
+          <div class="glass-card p-6 rounded-xl border border-slate-800 bg-gradient-to-br from-slate-900/90 to-obsidian">
+            <div class="badge-solar mb-3">
+              <span>EXECUTIVE BRIEF</span>
+            </div>
+            <h4 class="text-base font-bold text-white mb-2 font-heading">
+              Subscribe to Energy Perspectives
+            </h4>
+            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+              Quarterly technical briefings, RTO queue analysis, and utility EPC benchmarks sent directly to your inbox. No spam.
+            </p>
+            <form id="newsletter-form" class="space-y-3">
+              <div>
+                <label for="newsletter-email" class="sr-only">Corporate Email Address</label>
+                <input 
+                  type="email" 
+                  id="newsletter-email" 
+                  name="email"
+                  placeholder="name@company.com" 
+                  required
+                  class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+                />
+              </div>
+              <button type="submit" class="btn-primary w-full py-2.5 text-xs font-semibold">
+                <span>Subscribe to Briefings</span>
+              </button>
+            </form>
+            <div id="newsletter-success" class="hidden mt-3 p-2.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-400 text-center font-mono">
+              ✓ Subscribed to XELLTEC Intelligence.
+            </div>
+          </div>
+
+          <!-- Quick Navigation Back to Hub -->
+          <div class="p-5 rounded-xl bg-slate-900/50 border border-slate-800/60 text-xs">
+            <div class="text-slate-400 font-mono mb-2 uppercase">XELLTEC Capabilities</div>
+            <ul class="space-y-2">
+              <li><a href="index.html#solutions" class="text-slate-300 hover:text-amber-400 flex items-center justify-between"><span>Utility Solar Solutions</span> →</a></li>
+              <li><a href="index.html#projects" class="text-slate-300 hover:text-amber-400 flex items-center justify-between"><span>Active Projects Portfolio</span> →</a></li>
+              <li><a href="index.html#why-xelltec" class="text-slate-300 hover:text-amber-400 flex items-center justify-between"><span>The XELLTEC Advantage</span> →</a></li>
+              <li><a href="index.html#contact" class="text-amber-400 font-semibold hover:underline flex items-center justify-between"><span>Direct Deal Desk Inquiry</span> →</a></li>
+            </ul>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         MORE ARTICLES / KNOWLEDGE ARCHIVE GRID
+         ========================================================================= -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-900 gap-4">
+        <div>
+          <div class="text-xs font-mono text-amber-400 mb-2 uppercase tracking-wider">Research Papers & Market Reports</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-heading">
+            More from the XELLTEC Knowledge Hub
+          </h2>
+        </div>
+        <a href="index.html#insights" class="text-xs font-mono text-slate-400 hover:text-amber-400 transition-colors flex items-center gap-1">
+          <span>View Homepage Insights</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="articles-grid">
+        
+        <!-- Article Card 1 -->
+        <article class="glass-card overflow-hidden flex flex-col justify-between p-6 sm:p-7 rounded-xl" data-category="grid">
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-3 font-mono">
+              <span class="text-amber-400 font-semibold">RESEARCH PAPER</span>
+              <span>Q3 Analysis</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3 hover:text-amber-400 transition-colors">
+              <a href="index.html#contact">Navigating Interconnection Queues: Risk Mitigation in RTO Cluster Studies</a>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              Strategic pathways to compress study cycles, avoid retroactive network upgrade assessments, and secure firm delivery rights in congested transmission zones.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-mono">8 min read</span>
+            <a href="index.html#contact" class="text-amber-400 font-semibold hover:text-amber-300 inline-flex items-center gap-1">
+              <span>Read Summary</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article Card 2 -->
+        <article class="glass-card overflow-hidden flex flex-col justify-between p-6 sm:p-7 rounded-xl" data-category="epc">
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-3 font-mono">
+              <span class="text-emerald-400 font-semibold">EPC WHITEPAPER</span>
+              <span>Engineering Guide</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3 hover:text-amber-400 transition-colors">
+              <a href="index.html#contact">Levelized Cost of Solar + BESS: 2026 EPC Cost Benchmark Analysis</a>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              Empirical BOS cost breakdown comparing 2-hour vs 4-hour LFP storage integration, central vs string inverters, and module clipping optimization economics.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-mono">11 min read</span>
+            <a href="index.html#contact" class="text-amber-400 font-semibold hover:text-amber-300 inline-flex items-center gap-1">
+              <span>Read Summary</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Article Card 3 -->
+        <article class="glass-card overflow-hidden flex flex-col justify-between p-6 sm:p-7 rounded-xl" data-category="capital">
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-3 font-mono">
+              <span class="text-amber-400 font-semibold">MARKET BRIEF</span>
+              <span>Capital Desk</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3 hover:text-amber-400 transition-colors">
+              <a href="index.html#contact">Institutional Capital Inflows: Decoding Non-Recourse Debt for Hybrid Assets</a>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              How credit rating agencies and infrastructure debt funds evaluate tolling agreements, merchant tails, and performance guarantees for utility assets.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-mono">5 min read</span>
+            <a href="index.html#contact" class="text-amber-400 font-semibold hover:text-amber-300 inline-flex items-center gap-1">
+              <span>Read Summary</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER (Consistent with XELLTEC Global Portal)
+       ========================================================================= -->
+  <footer class="bg-obsidian border-t border-slate-900 text-slate-400 text-sm py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-8 pb-12 border-b border-slate-900">
+        
+        <!-- Brand Info -->
+        <div class="col-span-2 md:col-span-4">
+          <a href="index.html#hero" class="flex items-center gap-2 mb-4 inline-block">
+            <img src="assets/xelltec-logo.png" alt="XELLTEC - Renewables Reinvented" class="h-10 w-auto object-contain" />
+          </a>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm mb-4">
+            Accelerating the global transition to clean power through utility-scale solar generation, bankable project origination, and institutional-grade EPC execution.
+          </p>
+          <div class="text-xs font-mono text-slate-500">
+            Headquarters: [Global Energy District • Energy Way Alpha]
+          </div>
+        </div>
+
+        <!-- Solutions Links -->
+        <div class="col-span-1 md:col-span-2">
+          <h4 class="text-xs font-bold uppercase text-white font-mono tracking-wider mb-3">Solutions</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html#solutions" class="hover:text-amber-400 transition-colors">Utility Solar Power</a></li>
+            <li><a href="index.html#solutions" class="hover:text-amber-400 transition-colors">Project Development</a></li>
+            <li><a href="index.html#solutions" class="hover:text-amber-400 transition-colors">Turnkey EPC Delivery</a></li>
+            <li><a href="index.html#solutions" class="hover:text-amber-400 transition-colors">Clean Energy Capital</a></li>
+            <li><a href="index.html#solutions" class="hover:text-amber-400 transition-colors">BESS Energy Storage</a></li>
+          </ul>
+        </div>
+
+        <!-- Company & Intelligence Links -->
+        <div class="col-span-1 md:col-span-2">
+          <h4 class="text-xs font-bold uppercase text-white font-mono tracking-wider mb-3">Company</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html#about" class="hover:text-amber-400 transition-colors">About XELLTEC</a></li>
+            <li><a href="index.html#why-xelltec" class="hover:text-amber-400 transition-colors">Why XELLTEC</a></li>
+            <li><a href="index.html#projects" class="hover:text-amber-400 transition-colors">Projects Showcase</a></li>
+            <li><a href="index.html#sustainability" class="hover:text-amber-400 transition-colors">Sustainability & ESG</a></li>
+            <li><a href="blog.html" class="text-amber-400 font-semibold hover:underline">Blog & Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Partnerships Links -->
+        <div class="col-span-1 md:col-span-2">
+          <h4 class="text-xs font-bold uppercase text-white font-mono tracking-wider mb-3">Partnerships</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html#partnerships" class="hover:text-amber-400 transition-colors">Institutional Investors</a></li>
+            <li><a href="index.html#partnerships" class="hover:text-amber-400 transition-colors">Landowner Leases</a></li>
+            <li><a href="index.html#partnerships" class="hover:text-amber-400 transition-colors">Utility Off-takers</a></li>
+            <li><a href="index.html#partnerships" class="hover:text-amber-400 transition-colors">Co-Development JV</a></li>
+            <li><a href="index.html#contact" class="hover:text-amber-400 transition-colors">Submit Land Parcel</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact -->
+        <div class="col-span-1 md:col-span-2">
+          <h4 class="text-xs font-bold uppercase text-white font-mono tracking-wider mb-3">Contact</h4>
+          <div class="space-y-2 text-xs text-slate-400">
+            <p>Direct Inquiries:</p>
+            <a href="mailto:inquiries@xelltec-energy.com" class="text-white hover:text-amber-400 transition-colors block font-mono">inquiries@xelltec-energy.com</a>
+            <p class="pt-2">Capital Desk:</p>
+            <a href="mailto:capital@xelltec-energy.com" class="text-white hover:text-amber-400 transition-colors block font-mono">capital@xelltec-energy.com</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Legal & Copyright -->
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <p>© 2026 XELLTEC Renewable Energy Group. All rights reserved. "Powering a Cleaner Tomorrow."</p>
+        <div class="flex items-center gap-6">
+          <a href="index.html#hero" class="hover:text-amber-400 transition-colors">Privacy Policy</a>
+          <a href="index.html#hero" class="hover:text-amber-400 transition-colors">Terms of Service</a>
+          <a href="index.html#hero" class="hover:text-amber-400 transition-colors">Institutional Disclosures</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CLIENT-SIDE JAVASCRIPT FOR BLOG PAGE
+       ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Reading Progress Bar
+      const progressBar = document.getElementById('reading-progress');
+      window.addEventListener('scroll', () => {
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (totalHeight > 0) {
+          const progress = (window.scrollY / totalHeight) * 100;
+          progressBar.style.width = `${progress}%`;
+        }
+      }, { passive: true });
+
+      // 2. Navbar Scroll Behavior
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 30) {
+            navbar.classList.add('scrolled');
+          } else {
+            navbar.classList.remove('scrolled');
+          }
+        }, { passive: true });
+      }
+
+      // 3. Mobile Menu Toggle
+      const toggleBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const menuLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (toggleBtn && mobileMenu) {
+        toggleBtn.addEventListener('click', () => {
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+          toggleBtn.setAttribute('aria-expanded', 'true');
+        });
+
+        const closeMobileMenu = () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenu.classList.remove('flex');
+          document.body.style.overflow = '';
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        };
+
+        if (closeBtn) closeBtn.addEventListener('click', closeMobileMenu);
+        menuLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+      }
+
+      // 4. Copy Link to Clipboard
+      const copyBtn = document.getElementById('copy-link-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            if (copyFeedback) copyFeedback.textContent = 'Copied!';
+            copyBtn.classList.add('text-amber-400', 'border-amber-400');
+            setTimeout(() => {
+              if (copyFeedback) copyFeedback.textContent = 'Copy Link';
+              copyBtn.classList.remove('text-amber-400', 'border-amber-400');
+            }, 2500);
+
+            // GTM event tracking
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'blog_article_share',
+              share_platform: 'clipboard',
+              article_title: 'The 2026 Shift in Utility-Scale Solar: How Co-Located Battery Storage (BESS) is Redefining Project Bankability'
+            });
+          } catch (err) {
+            console.error('Failed to copy', err);
+          }
+        });
+      }
+
+      // 5. Social Share Buttons
+      const shareButtons = document.querySelectorAll('.share-btn');
+      shareButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const platform = btn.getAttribute('data-platform');
+          const url = encodeURIComponent(window.location.href);
+          const title = encodeURIComponent('The 2026 Shift in Utility-Scale Solar: How Co-Located Battery Storage (BESS) is Redefining Project Bankability');
+          let shareUrl = '';
+          if (platform === 'linkedin') {
+            shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+          } else if (platform === 'twitter') {
+            shareUrl = `https://twitter.com/intent/tweet?text=${title}&url=${url}`;
+          }
+          if (shareUrl) {
+            window.open(shareUrl, '_blank', 'width=600,height=400,noopener,noreferrer');
+            // GTM event tracking
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'blog_article_share',
+              share_platform: platform,
+              article_title: title
+            });
+          }
+        });
+      });
+
+      // 6. Category Filtering
+      const filterButtons = document.querySelectorAll('.category-filter-btn');
+      const articleCards = document.querySelectorAll('#articles-grid article');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-amber-400', 'text-slate-950', 'font-semibold');
+            b.classList.add('bg-slate-900', 'border', 'border-slate-800', 'text-slate-300');
+          });
+          btn.classList.add('bg-amber-400', 'text-slate-950', 'font-semibold');
+          btn.classList.remove('bg-slate-900', 'border', 'border-slate-800', 'text-slate-300');
+
+          const category = btn.getAttribute('data-category');
+          articleCards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+
+          // GTM event tracking
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'blog_category_filter',
+            selected_category: category
+          });
+        });
+      });
+
+      // 7. Newsletter Subscription Handling
+      const newsletterForm = document.getElementById('newsletter-form');
+      const newsletterSuccess = document.getElementById('newsletter-success');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = document.getElementById('newsletter-email');
+          if (emailInput && emailInput.value) {
+            newsletterForm.classList.add('hidden');
+            if (newsletterSuccess) newsletterSuccess.classList.remove('hidden');
+
+            // GTM Event
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'newsletter_signup',
+              form_location: 'blog_sidebar'
+            });
+          }
+        });
+      }
+
+      // 8. Dynamic Hash Virtual Pageview Tracking for GTM
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'virtual_pageview',
+        page_title: document.title,
+        page_path: window.location.pathname + window.location.search + window.location.hash
+      });
+    });
+  </script>
+</body>
+</html>
